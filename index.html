@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A OS</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- 使用系统字体（未使用像素字体） -->
+</head>
+<body>
+  <div id="screen">
+    <div id="desktop">
+    <div id="boot-screen" class="hidden">
+      <div class="boot-inner">
+        <div class="bootscreen-progress"><div class="progress-bar"></div></div>
+        <div class="bootscreen-tip">正在初始化...</div>
+      </div>
+    </div>
+    <div id="wallpaper"></div>
+
+    <div id="icons">
+      <div class="icon" data-target="about-window">
+        <div class="icon-img">👤</div>
+        <div class="icon-label">关于我</div>
+      </div>
+      <div class="icon" data-target="documents-window">
+        <div class="icon-img">🗂️</div>
+        <div class="icon-label">我的文档</div>
+      </div>
+      <div class="icon" data-target="browser-window">
+        <div class="icon-img">🌐</div>
+        <div class="icon-label">浏览器</div>
+      </div>
+      <div class="icon" data-target="experience-window">
+        <div class="icon-img">📄</div>
+        <div class="icon-label">经历</div>
+      </div>
+      <div class="icon" data-target="prank-window" id="prank-icon">
+        <div class="icon-img">🎮</div>
+        <div class="icon-label">穿越火线</div>
+      </div>
+      <div class="icon" data-target="galgame-window" id="galgame-icon">
+        <div class="icon-img">💬</div>
+        <div class="icon-label">旮旯game</div>
+      </div>
+    </div>
+
+    <div id="windows">
+      <div class="win" id="about-window">
+        <div class="titlebar">
+          <span class="title">关于我</span>
+          <div class="controls"><button class="close">✕</button></div>
+        </div>
+        <div class="content">
+          <h2 id="profile-name">你好，我是moyue</h2>
+          <p id="profile-title">一个写程序的</p>
+          <p id="profile-bio">请在 <strong>experience-window</strong> 中看看我更加详细的经历</p>
+          <ul id="profile-list">
+            <li>正在用Unity开发一个小的RTS，还没命名qaq</li>
+            <li>还有一个agent公园项目，还在做</li>
+            <li>打算学习一下CMU的分布式系统</li>
+          </ul>
+          <div class="profile-controls">
+            <button id="edit-profile">编辑资料</button>
+          </div>
+          <div class="profile-form" id="profile-form">
+            <label>姓名 <input id="input-name" type="text" /></label>
+            <label>头衔 <input id="input-title" type="text" /></label>
+            <label>简介 <textarea id="input-bio" rows="4"></textarea></label>
+            <div class="profile-actions">
+              <button id="save-profile">保存</button>
+              <button id="cancel-profile">取消</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="win" id="experience-window">
+        <div class="titlebar">
+          <span class="title">我的经历</span>
+          <div class="controls"><button class="close">✕</button></div>
+        </div>
+        <div class="content">
+          <p>用Unity做过虚拟仿真的小项目</p>
+          <h3>Unity不做人遂决定跑路</h3>
+          <p>打过一点RM，ROS2开发自动瞄准</p>
+          <p>开发galgame，但是路途比较坎坷</p>
+          <p>用mmpose姿态估计，帮助学习羽毛球的软件，独立开发</p>
+          <p>java飞机大战，AndroidStudio必由之路，加了个P2P</p>
+          <p>cordova开发，让你的网站伪装成应用，但是不好用，下次试试React native</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="win" id="documents-window">
+      <div class="titlebar">
+        <span class="title">文件</span>
+        <div class="controls"><button class="close">✕</button></div>
+      </div>
+      <div class="content">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="upload-files">上传文件</button>
+          <button id="clear-files">清空</button>
+        </div>
+        <input id="file-input" type="file" multiple style="display:none" />
+        <div id="files-list" style="margin-top:12px; display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="win" id="browser-window">
+      <div class="titlebar">
+        <span class="title">浏览器</span>
+        <div class="controls"><button class="close">✕</button></div>
+      </div>
+      <div class="content">
+        <div id="browser-message" style="padding:12px; background:#fff8; border:1px solid #ccc; border-radius:6px;">
+          <p>欢迎使用迷你浏览器。</p>
+        </div>
+        <p style="margin-top:12px;">提示：按 <strong>Ctrl+T</strong> 你觉得这是个浏览器吗</p>
+      </div>
+    </div>
+
+    <div class="win" id="prank-window">
+      <div class="titlebar">
+        <span class="title">穿越火线</span>
+        <div class="controls"><button class="close">✕</button></div>
+      </div>
+      
+      <div class="content" style="text-align:center;">
+        <h2>哈哈，被骗了吧！</h2>
+        <p>这里不让玩穿越火线！！！ </p>
+      </div>
+    </div>
+
+    <div class="win" id="galgame-window" style="width:760px; height:480px;">
+      <div class="titlebar">
+        <span class="title">旮旯game</span>
+        <div class="controls"><button class="close">✕</button></div>
+      </div>
+      <div class="content galgame-content" style="padding:0; background:#000; height:100%; display:flex; flex-direction:column;">
+        <div class="gal-bg" style="flex:1; background:#000 center/cover no-repeat"></div>
+        <div class="dialogue-box">
+          <div class="dialogue-top">
+            <div style="margin-left:auto;display:flex;gap:8px;">
+              <button id="gal-next">显示下一条</button>
+            </div>
+          </div>
+          <div class="dialogue-body">
+            <div class="speaker" id="gal-speaker"></div>
+            <div class="line" id="gal-line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="taskbar">
+      <div id="start-button">开始</div>
+      <div id="taskbar-center"></div>
+      <div id="taskbar-icons">
+        <div class="tb-icon" data-target="browser-window">🌐</div>
+        <div class="tb-icon" data-target="experience-window">📄</div>
+      </div>
+      <div id="taskbar-center"></div>
+      <div id="tray">🔔 <span id="clock">--:--</span></div>
+    </div>
+
+    <div id="start-menu" class="hidden">
+      <div class="menu-header">开始 菜单</div>
+      <div class="start-search"><input id="start-search" placeholder="搜索..." /></div>
+      <ul id="start-menu-list">
+        <li id="open-about">关于我</li>
+        <li id="open-experience">我的经历</li>
+        <li id="open-pet">宠物</li>
+        <li id="open-tictactoe">井字棋</li>
+        <li id="toggle-fullscreen">切换全屏</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 桌面右键菜单 -->
+  <div id="desktop-context" class="hidden">
+    <ul>
+      <li id="ctx-refresh">刷新</li>
+      <li id="ctx-personalize">个人资料</li>
+    </ul>
+  </div>
+
+  <!-- 小玩具窗口：像素宠物 -->
+  <div class="toy" id="pet" aria-hidden="true">
+    <div class="toy-inner">
+      <div id="pet-sprite" title="点击我！">(>'-')></div>
+      <div class="toy-controls"><button id="pet-feed">喂食</button><button id="pet-play">玩耍</button></div>
+    </div>
+  </div>
+
+  <!-- 小玩具窗口：井字棋 -->
+  <div class="toy" id="tictactoe" aria-hidden="true">
+    <div class="toy-inner">
+      <div class="ttt-board" id="ttt-board">
+        <div class="cell" data-i="0"></div>
+        <div class="cell" data-i="1"></div>
+        <div class="cell" data-i="2"></div>
+        <div class="cell" data-i="3"></div>
+        <div class="cell" data-i="4"></div>
+        <div class="cell" data-i="5"></div>
+        <div class="cell" data-i="6"></div>
+        <div class="cell" data-i="7"></div>
+        <div class="cell" data-i="8"></div>
+      </div>
+      <div class="toy-controls"><button id="ttt-reset">重置</button></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <div class="crt-overlay"></div>
+  </div><!-- /screen -->
+</body>
+</html>
